@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>HLS / fairplay Sample</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bitmovin Player (Web v8) -->
+    <script src="https://cdn.bitmovin.com/player/web/8/bitmovinplayer.js"></script>
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>HLS / fairplay Sample</h1>
+
+      <!-- Player container -->
+      <div id="player" class="player"></div>
+
+      <pre id="status" class="status">status: idle</pre>
+    </main>
+
+    <script>
+      window.addEventListener("error", (e) => {
+        console.group("[window.error]");
+        console.dir(e.error || e);
+        console.groupEnd();
+      });
+      window.addEventListener("unhandledrejection", (e) => {
+        console.group("[unhandledrejection]");
+        console.dir(e.reason || e);
+        if (e.reason && e.reason.data) console.dir(e.reason.data);
+        console.groupEnd();
+      });
+    </script>
+
+    <script src="./sample.js"></script>
+  </body>
+</html>
